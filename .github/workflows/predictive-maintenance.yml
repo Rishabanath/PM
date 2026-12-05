@@ -29,11 +29,15 @@ jobs:
         run: |
           python Notebooks/data_preparation.py
 
+      - name: Check processed files
+        run: |
+          ls -lh data/processed/
+
       - name: Upload train-test splits
         uses: actions/upload-artifact@v4
         with:
           name: train-test-data
-          path: data/Processed/
+          path: data/processed/
           if-no-files-found: error
           retention-days: 70
 
@@ -49,11 +53,11 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: train-test-data
-          path: Data/Processed/
+          path: data/processed/
 
       - name: Display downloaded files
         run: |
-          ls -lh Data/Processed/
+          ls -lh data/processed/
 
       - name: Model building
         run: |
