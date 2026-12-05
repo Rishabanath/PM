@@ -28,6 +28,16 @@ jobs:
       - name: Prepare train and test datasets
         run: |
           python Notebooks/data_preparation.py
+      - name: Verify generated files
+        run: |
+          echo "Current directory:"
+          pwd
+
+          echo "Project folders:"
+          ls -la
+
+          echo "Files generated:"
+          find . -maxdepth 5 -type f
 
       - name: Check processed files
         run: |
