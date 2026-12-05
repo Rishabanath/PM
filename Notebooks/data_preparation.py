@@ -58,7 +58,7 @@ y_train.to_csv('Data/Processed/y_train.csv', index=False)
 y_test.to_csv('Data/Processed/y_test.csv', index=False)
 
 # 9. Save fitted scaler
-joblib.dump(scaler, 'data/Processed/scaler.pkl')
+joblib.dump(scaler, 'Data/Processed/scaler.pkl')
 
 # 10. Display results
 print("Data preparation completed successfully!")
